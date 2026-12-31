@@ -1,0 +1,49 @@
+name: dev-workspaces
+
+x-common: &common
+  userns_mode: keep-id
+  command: sleep infinity
+  working_dir: /workspace
+  security_opt: ["no-new-privileges:true"]
+
+x-node: &node
+  <<: *common
+  build:
+    context: ./dockerfiles
+    dockerfile: node.Dockerfile
+  image: localhost/dev-node:1
+
+services:
+  env-node-strict:
+    <<: *node
+    container_name: env-node-strict
+    profiles: [strict]
+    cap_drop: [ALL]
+    networks: [strict]
+    volumes:
+      - ./env-node-strict:/workspace
+
+  env-node-ext:
+    <<: *node
+    container_name: env-node-ext
+    profiles: [ext]
+    networks: [ext]
+    volumes:
+      - ./env-node-ext:/workspace
+
+  env-go:
+    <<: *common
+    build:
+      context: ./dockerfiles
+      dockerfile: go.Dockerfile
+    image: localhost/dev-go:1
+    container_name: env-go
+    profiles: [go]
+    networks: [go]
+    volumes:
+      - ./env-go:/workspace
+
+networks:
+  strict:
+  ext:
+  go:
