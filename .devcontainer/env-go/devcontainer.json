@@ -1,0 +1,13 @@
+{
+  "name": "env-go",
+  "dockerComposeFile": "../../compose.yaml",
+  "service": "env-go",
+  "runServices": ["env-go"],
+  "workspaceFolder": "/workspace",
+  "remoteUser": "dev",
+  "containerEnv": { "HOME": "/home/dev" },
+  "shutdownAction": "none",
+  "customizations": {
+    "vscode": { "extensions": ["golang.go"] }
+  }
+}
