@@ -1,0 +1,14 @@
+{
+  "name": "env-node-ext",
+  "dockerComposeFile": "../../compose.yaml",
+  "service": "env-node-ext",
+  "runServices": ["env-node-ext"],
+  "workspaceFolder": "/workspace",
+  "remoteUser": "node",
+  "containerEnv": { "HOME": "/home/node" },
+  "forwardPorts": [8000],
+  "shutdownAction": "none",
+  "customizations": {
+    "vscode": { "extensions": ["dbaeumer.vscode-eslint"] }
+  }
+}

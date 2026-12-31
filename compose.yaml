@@ -1,6 +1,7 @@
 name: dev-workspaces
 
 x-common: &common
+  init: true
   userns_mode: keep-id
   command: sleep infinity
   working_dir: /workspace
@@ -27,6 +28,7 @@ services:
     <<: *node
     container_name: env-node-ext
     profiles: [ext]
+    cap_drop: [ALL]
     networks: [ext]
     volumes:
       - ./env-node-ext:/workspace
