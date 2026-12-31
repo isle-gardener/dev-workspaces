@@ -1,0 +1,14 @@
+.env
+
+env-node-ext/*
+!env-node-ext/.gitkeep
+
+env-node-r3f/*
+!env-node-r3f/.gitkeep
+
+env-node-strict/*
+!env-node-strict/.gitkeep
+
+env-go/*
+!env-go/.gitkeep
+
